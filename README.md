@@ -1,6 +1,6 @@
 `baton-google-identity-platform` is a connector for Google Identity Platform built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Google API to sync data about users.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -19,14 +19,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_CREDENTIALS_JSON_FILE_PATH=pathOfServiceKey ghcr.io/conductorone/baton-google-identity-platform:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_CREDENTIALS_JSON_FILE_PATH=pathOfServiceKey public.ecr.aws/conductorone/baton-google-identity-platform:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-google-identity-platform/cmd/baton-google-identity-platform@main
 
 BATON_CREDENTIALS_JSON_FILE_PATH=pathOfServiceKey
